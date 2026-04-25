@@ -13,12 +13,7 @@ import { ShuffleLogic } from "../logic/ShuffleLogic";
 import { BombLogic } from "../logic/BombLogic";
 import { TeleportLogic } from "../logic/TeleportLogic";
 import { SuperTileLogic } from "../logic/SuperTileLogic";
-import {
-  BlastResult,
-  FallResult,
-  BombResult,
-  SuperTileResult,
-} from "../logic/ILogicResult";
+import { FallResult } from "../logic/ILogicResult";
 
 export interface GameEngineDeps {
   blastLogic: BlastLogic;
