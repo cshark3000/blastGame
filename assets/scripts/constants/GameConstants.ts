@@ -4,7 +4,7 @@ export const BoardConfig = {
 } as const;
 
 export const GameSettings = {
-  DEFAULT_TARGET_SCORE: 10000,
+  DEFAULT_TARGET_SCORE: 5000,
   DEFAULT_MAX_MOVES: 25,
   MAX_SHUFFLES: 3,
   MAX_BOMB_COUNT: 3,
