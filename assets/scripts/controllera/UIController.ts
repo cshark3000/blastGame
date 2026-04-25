@@ -1,90 +1,93 @@
 const { ccclass, property } = cc._decorator;
-import { GameModel, GameState, BoosterType } from '../models/GameModel';
+import { GameModel, GameState, BoosterType } from "../models/GameModel";
 
 @ccclass
 export default class UIController extends cc.Component {
+  @property(cc.Label)
+  scoreLabel: cc.Label;
 
-    @property(cc.Label)
-    scoreLabel: cc.Label;
+  @property(cc.Label)
+  movesLabel: cc.Label;
 
-    @property(cc.Label)
-    movesLabel: cc.Label;
+  @property(cc.Label)
+  targetLabel: cc.Label;
 
-    @property(cc.Label)
-    targetLabel: cc.Label;
+  @property(cc.Node)
+  winPopup: cc.Node;
 
-    @property(cc.Node)
-    winPopup: cc.Node;
+  @property(cc.Node)
+  losePopup: cc.Node;
 
-    @property(cc.Node)
-    losePopup: cc.Node;
+  @property(cc.Node)
+  bombButton: cc.Node;
 
-    @property(cc.Node)
-    bombButton: cc.Node;
+  @property(cc.Label)
+  bombCountLabel: cc.Label;
 
-    @property(cc.Label)
-    bombCountLabel: cc.Label;
+  @property(cc.Node)
+  teleportButton: cc.Node;
 
-    @property(cc.Node)
-    teleportButton: cc.Node;
+  @property(cc.Label)
+  teleportCountLabel: cc.Label;
 
-    @property(cc.Label)
-    teleportCountLabel: cc.Label;
+  onLoad() {
+    this.hidePopups();
+  }
 
-    onLoad() {
-        this.hidePopups();
-    }
+  updateUI(model: GameModel): void {
+    if (this.scoreLabel) this.scoreLabel.string = String(model.score);
+    if (this.movesLabel) this.movesLabel.string = String(model.movesLeft);
+    if (this.targetLabel)
+      this.targetLabel.string = "/ " + String(model.config.targetScore);
+    this.updateBoosterButtons(model);
+  }
 
-    updateUI(model: GameModel): void {
-        if (this.scoreLabel)  this.scoreLabel.string  = String(model.score);
-        if (this.movesLabel)  this.movesLabel.string  = String(model.movesLeft);
-        if (this.targetLabel) this.targetLabel.string = "/ " + String(model.config.targetScore);
-        this.updateBoosterButtons(model);
-    }
-
-    updateBoosterButtons(model: GameModel): void {
+  updateBoosterButtons(model: GameModel): void {
     if (this.bombCountLabel) {
-        this.bombCountLabel.string = String(model.bombCount);
+      this.bombCountLabel.string = String(model.bombCount);
     }
     if (this.bombButton) {
-        const isActive   = model.activeBooster === BoosterType.Bomb;
-        const isDisabled = model.bombCount <= 0;
-        this.bombButton.opacity = isDisabled ? 80 : 255;
-        this.bombButton.scale   = isActive   ? 1.1 : 1;
+      const isActive = model.activeBooster === BoosterType.Bomb;
+      const isDisabled = model.bombCount <= 0;
+      this.bombButton.opacity = isDisabled ? 80 : 255;
+      this.bombButton.scale = isActive ? 1.1 : 1;
     }
 
     if (this.teleportCountLabel) {
-        this.teleportCountLabel.string = String(model.teleportCount);
+      this.teleportCountLabel.string = String(model.teleportCount);
     }
     if (this.teleportButton) {
-        const isActive   = model.activeBooster === BoosterType.Teleport;
-        const isDisabled = model.teleportCount <= 0;
-        this.teleportButton.opacity = isDisabled ? 80 : 255;
-        this.teleportButton.scale   = isActive   ? 1.1 : 1;
+      const isActive = model.activeBooster === BoosterType.Teleport;
+      const isDisabled = model.teleportCount <= 0;
+      this.teleportButton.opacity = isDisabled ? 80 : 255;
+      this.teleportButton.scale = isActive ? 1.1 : 1;
     }
-}
+  }
 
-    showResult(state: GameState): Promise<void> {
-        return new Promise(resolve => {
-            const popup = state === GameState.Win ? this.winPopup : this.losePopup;
-            if (!popup) { resolve(); return; }
+  showResult(state: GameState): Promise<void> {
+    return new Promise((resolve) => {
+      const popup = state === GameState.Win ? this.winPopup : this.losePopup;
+      if (!popup) {
+        resolve();
+        return;
+      }
 
-            this.hidePopups();
+      this.hidePopups();
 
-            popup.active  = true;
-            popup.scale   = 0;
-            popup.opacity = 0;
+      popup.active = true;
+      popup.scale = 0;
+      popup.opacity = 0;
 
-            cc.tween(popup)
-                .to(0.3, { scale: 1, opacity: 255 }, { easing: 'backOut' })
-                .delay(0.1)
-                .call(resolve)
-                .start();
-        });
-    }
+      cc.tween(popup)
+        .to(0.3, { scale: 1, opacity: 255 }, { easing: "backOut" })
+        .delay(0.1)
+        .call(resolve)
+        .start();
+    });
+  }
 
-    hidePopups(): void {
-        if (this.winPopup)  this.winPopup.active  = false;
-        if (this.losePopup) this.losePopup.active = false;
-    }
+  hidePopups(): void {
+    if (this.winPopup) this.winPopup.active = false;
+    if (this.losePopup) this.losePopup.active = false;
+  }
 }
