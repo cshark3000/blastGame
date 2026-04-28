@@ -1,7 +1,8 @@
 import { BoardModel } from "../models/BoardModel";
+import { ITeleportLogic } from "./ILogicInterfaces";
 import { TeleportResult } from "./ILogicResult";
 
-export class TeleportLogic {
+export class TeleportLogic implements ITeleportLogic {
   swap(
     board: BoardModel,
     rowA: number,

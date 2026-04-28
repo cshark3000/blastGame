@@ -2,8 +2,10 @@ import { BoardModel } from "../models/BoardModel";
 import { TileModel } from "../models/TileModel";
 import { GameConfig } from "../models/GameModel";
 import { BombResult } from "./ILogicResult";
+import { IBombLogic } from "./ILogicInterfaces";
 
-export class BombLogic {
+
+export class BombLogic implements IBombLogic {
   private readonly _config: GameConfig;
 
   constructor(config: GameConfig) {

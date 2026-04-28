@@ -2,8 +2,9 @@ import { BoardModel } from "../models/BoardModel";
 import { TileModel, TileType, SuperTileType } from "../models/TileModel";
 import { GameConfig } from "../models/GameModel";
 import { SuperTileResult } from "./ILogicResult";
+import { ISuperTileLogic } from "./ILogicInterfaces";
 
-export class SuperTileLogic {
+export class SuperTileLogic implements ISuperTileLogic {
   private readonly _config: GameConfig;
 
   constructor(config: GameConfig) {

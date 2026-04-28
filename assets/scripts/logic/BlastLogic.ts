@@ -2,8 +2,9 @@ import { BoardModel } from "../models/BoardModel";
 import { TileModel, TileType } from "../models/TileModel";
 import { GameConfig } from "../models/GameModel";
 import { BlastResult } from "./ILogicResult";
+import { IBlastLogic } from "./ILogicInterfaces";
 
-export class BlastLogic {
+export class BlastLogic implements IBlastLogic {
   private readonly _config: GameConfig;
 
   constructor(config: GameConfig) {

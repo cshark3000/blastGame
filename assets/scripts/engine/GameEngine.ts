@@ -6,21 +6,29 @@ import {
   BoosterType,
 } from "../models/GameModel";
 import { TileModel, TileType, TileColor } from "../models/TileModel";
+import { FallResult } from "../logic/ILogicResult";
 import { BlastLogic } from "../logic/BlastLogic";
 import { FallLogic } from "../logic/FallLogic";
 import { ShuffleLogic } from "../logic/ShuffleLogic";
 import { BombLogic } from "../logic/BombLogic";
 import { TeleportLogic } from "../logic/TeleportLogic";
 import { SuperTileLogic } from "../logic/SuperTileLogic";
-import { FallResult } from "../logic/ILogicResult";
+import {
+  IBlastLogic,
+  IFallLogic,
+  IShuffleLogic,
+  IBombLogic,
+  ITeleportLogic,
+  ISuperTileLogic,
+} from "../logic/ILogicInterfaces";
 
 export interface GameEngineDeps {
-  blastLogic: BlastLogic;
-  fallLogic: FallLogic;
-  shuffleLogic: ShuffleLogic;
-  bombLogic: BombLogic;
-  teleportLogic: TeleportLogic;
-  superTileLogic: SuperTileLogic;
+  blastLogic: IBlastLogic;
+  fallLogic: IFallLogic;
+  shuffleLogic: IShuffleLogic;
+  bombLogic: IBombLogic;
+  teleportLogic: ITeleportLogic;
+  superTileLogic: ISuperTileLogic;
 }
 
 export interface MoveResult {

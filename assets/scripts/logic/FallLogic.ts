@@ -2,8 +2,9 @@ import { BoardModel } from "../models/BoardModel";
 import { TileModel, TileColor } from "../models/TileModel";
 import { GameConfig } from "../models/GameModel";
 import { FallResult } from "./ILogicResult";
+import { IFallLogic } from "./ILogicInterfaces";
 
-export class FallLogic {
+export class FallLogic implements IFallLogic {
   private readonly _config: GameConfig;
 
   constructor(config: GameConfig) {

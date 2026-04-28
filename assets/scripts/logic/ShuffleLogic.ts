@@ -1,6 +1,7 @@
 import { BoardModel } from "../models/BoardModel";
+import { IShuffleLogic } from "./ILogicInterfaces";
 
-export class ShuffleLogic {
+export class ShuffleLogic implements IShuffleLogic {
   shuffle(board: BoardModel): void {
     const tiles = board.getAllTiles();
 
