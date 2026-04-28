@@ -8,7 +8,6 @@ import {
   BoosterType,
   DEFAULT_GAME_CONFIG,
 } from "../models/GameModel";
-import { TileType } from "../models/TileModel";
 
 @ccclass
 export default class GameController extends cc.Component {
@@ -44,28 +43,12 @@ export default class GameController extends cc.Component {
     }
 
     this._isBusy = true;
-    let result: MoveResult | null = null;
-    let animateInvalid = false;
+    const result = this._engine.handleClick(row, col);
 
-    if (game.activeBooster === BoosterType.Bomb) {
-      game.deactivateBooster();
-      result = this._engine.handleBomb(row, col);
-    } else {
-      result = this._engine.handleClick(row, col);
-      if (!result && game.isPlaying) {
-        const tile = this._engine.board.getTile(row, col);
-        if (tile && tile.type === TileType.Super) {
-          result = this._engine.handleClick(row, col);
-        } else {
-          animateInvalid = true;
-        }
-      }
-    }
-
-    if (animateInvalid) {
-      await this.boardView.animateInvalidClick(row, col);
-    } else if (result) {
+    if (result) {
       await this._animateResult(result);
+    } else if (game.isPlaying) {
+      await this.boardView.animateInvalidClick(row, col);
     }
     this._isBusy = false;
   }
