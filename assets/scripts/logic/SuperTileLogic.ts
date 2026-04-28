@@ -1,16 +1,14 @@
 import { BoardModel } from "../models/BoardModel";
-import {
-  TileModel,
-  TileType,
-  TileColor,
-  SuperTileType,
-} from "../models/TileModel";
-import { BoardLogic, Scoring } from "../constants/GameConstants";
+import { TileModel, TileType, SuperTileType } from "../models/TileModel";
+import { GameConfig } from "../models/GameModel";
 import { SuperTileResult } from "./ILogicResult";
 
 export class SuperTileLogic {
-  static readonly SUPER_TILE_THRESHOLD = BoardLogic.SUPER_TILE_THRESHOLD;
-  static readonly SUPER_TILE_RADIUS = BoardLogic.SUPER_TILE_RADIUS;
+  private readonly _config: GameConfig;
+
+  constructor(config: GameConfig) {
+    this._config = config;
+  }
 
   tryCreateSuperTile(
     board: BoardModel,
@@ -18,7 +16,7 @@ export class SuperTileLogic {
     clickRow: number,
     clickCol: number,
   ): TileModel | null {
-    if (group.length < SuperTileLogic.SUPER_TILE_THRESHOLD) return null;
+    if (group.length < this._config.superTileThreshold) return null;
 
     const types = [
       SuperTileType.Row,
@@ -60,7 +58,7 @@ export class SuperTileLogic {
           board,
           row,
           col,
-          SuperTileLogic.SUPER_TILE_RADIUS,
+          this._config.superTileRadius,
         );
         break;
       case SuperTileType.All:
@@ -68,7 +66,7 @@ export class SuperTileLogic {
         break;
     }
 
-    const score = burned.length * Scoring.SUPER_TILE_POINTS_PER_TILE;
+    const score = burned.length * this._config.scoring.superTilePointsPerTile;
     return { burned, score };
   }
 

@@ -1,13 +1,13 @@
 import { BoardModel } from "../models/BoardModel";
 import { TileModel, TileColor } from "../models/TileModel";
-import { TileColors } from "../constants/GameConstants";
+import { GameConfig } from "../models/GameModel";
 import { FallResult } from "./ILogicResult";
 
 export class FallLogic {
-  private _colors: TileColor[];
+  private readonly _config: GameConfig;
 
-  constructor(colors?: TileColor[]) {
-    this._colors = colors ?? (TileColors as unknown as TileColor[]);
+  constructor(config: GameConfig) {
+    this._config = config;
   }
 
   applyGravity(board: BoardModel): FallResult {
@@ -47,8 +47,8 @@ export class FallLogic {
     }
 
     for (let r = placeRow; r >= 0; r--) {
-      const color =
-        this._colors[Math.floor(Math.random() * this._colors.length)];
+      const colors = this._config.tileColors as unknown as TileColor[];
+      const color = colors[Math.floor(Math.random() * colors.length)];
       const tile = new TileModel(color, r, col);
       board.setTile(r, col, tile);
       spawned.push(tile);

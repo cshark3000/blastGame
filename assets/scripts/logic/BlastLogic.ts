@@ -1,11 +1,14 @@
 import { BoardModel } from "../models/BoardModel";
 import { TileModel, TileType } from "../models/TileModel";
-import { BoardLogic, Scoring } from "../constants/GameConstants";
+import { GameConfig } from "../models/GameModel";
 import { BlastResult } from "./ILogicResult";
 
 export class BlastLogic {
-  static readonly MIN_GROUP_SIZE = BoardLogic.MIN_GROUP_SIZE;
-  static readonly SUPER_TILE_THRESHOLD = BoardLogic.SUPER_TILE_THRESHOLD;
+  private readonly _config: GameConfig;
+
+  constructor(config: GameConfig) {
+    this._config = config;
+  }
 
   findGroup(board: BoardModel, row: number, col: number): TileModel[] {
     const target = board.getTile(row, col);
@@ -62,17 +65,17 @@ export class BlastLogic {
         if (tile.type === TileType.Super) return true;
 
         const group = this.findGroup(board, r, c);
-        if (group.length >= BlastLogic.MIN_GROUP_SIZE) return true;
+        if (group.length >= this._config.minGroupSize) return true;
       }
     }
     return false;
   }
 
   private _calcScore(groupSize: number): number {
+    const { basePointsPerTile, bonusPointsPerExtra } = this._config.scoring;
     return (
-      groupSize * Scoring.BASE_POINTS_PER_TILE +
-      Math.max(0, groupSize - BlastLogic.MIN_GROUP_SIZE) *
-        Scoring.BONUS_POINTS_PER_EXTRA
+      groupSize * basePointsPerTile +
+      Math.max(0, groupSize - this._config.minGroupSize) * bonusPointsPerExtra
     );
   }
 

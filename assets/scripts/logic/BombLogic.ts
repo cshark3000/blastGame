@@ -1,9 +1,15 @@
 import { BoardModel } from "../models/BoardModel";
 import { TileModel } from "../models/TileModel";
-import { Scoring } from "../constants/GameConstants";
+import { GameConfig } from "../models/GameModel";
 import { BombResult } from "./ILogicResult";
 
 export class BombLogic {
+  private readonly _config: GameConfig;
+
+  constructor(config: GameConfig) {
+    this._config = config;
+  }
+
   getAffectedTiles(
     board: BoardModel,
     row: number,
@@ -34,7 +40,7 @@ export class BombLogic {
       board.setTile(tile.row, tile.col, null);
     }
 
-    const score = affected.length * Scoring.BOMB_POINTS_PER_TILE;
+    const score = affected.length * this._config.scoring.bombPointsPerTile;
     return { burned: affected, score };
   }
 }

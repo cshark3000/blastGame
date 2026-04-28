@@ -1,4 +1,11 @@
-import { GameSettings } from "../constants/GameConstants";
+import {
+  GameSettings,
+  TileColors,
+  Scoring,
+  AnimationDurations,
+  BoardLogic,
+  BoardConfig,
+} from "../constants/GameConstants";
 
 export enum GameState {
   Playing = "playing",
@@ -11,7 +18,60 @@ export interface GameConfig {
   cols: number;
   targetScore: number;
   maxMoves: number;
+  maxShuffles: number;
+  maxBombCount: number;
+  maxTeleportCount: number;
+  bombRadius: number;
+  minGroupSize: number;
+  superTileThreshold: number;
+  superTileRadius: number;
+  scoring: {
+    basePointsPerTile: number;
+    bonusPointsPerExtra: number;
+    bombPointsPerTile: number;
+    superTilePointsPerTile: number;
+  };
+  animationDurations: {
+    burnScaleUp: number;
+    burnScaleDown: number;
+    spawnScaleUp: number;
+    spawnScaleDown: number;
+    fall: number;
+    teleport: number;
+    shrink: number;
+  };
+  tileColors: readonly string[];
 }
+
+export const DEFAULT_GAME_CONFIG: GameConfig = {
+  rows: BoardConfig.DEFAULT_ROWS,
+  cols: BoardConfig.DEFAULT_COLS,
+  targetScore: GameSettings.DEFAULT_TARGET_SCORE,
+  maxMoves: GameSettings.DEFAULT_MAX_MOVES,
+  maxShuffles: GameSettings.MAX_SHUFFLES,
+  maxBombCount: GameSettings.MAX_BOMB_COUNT,
+  maxTeleportCount: GameSettings.MAX_TELEPORT_COUNT,
+  bombRadius: GameSettings.DEFAULT_BOMB_RADIUS,
+  minGroupSize: BoardLogic.MIN_GROUP_SIZE,
+  superTileThreshold: BoardLogic.SUPER_TILE_THRESHOLD,
+  superTileRadius: BoardLogic.SUPER_TILE_RADIUS,
+  scoring: {
+    basePointsPerTile: Scoring.BASE_POINTS_PER_TILE,
+    bonusPointsPerExtra: Scoring.BONUS_POINTS_PER_EXTRA,
+    bombPointsPerTile: Scoring.BOMB_POINTS_PER_TILE,
+    superTilePointsPerTile: Scoring.SUPER_TILE_POINTS_PER_TILE,
+  },
+  animationDurations: {
+    burnScaleUp: AnimationDurations.BURN_SCALE_UP,
+    burnScaleDown: AnimationDurations.BURN_SCALE_DOWN,
+    spawnScaleUp: AnimationDurations.SPAWN_SCALE_UP,
+    spawnScaleDown: AnimationDurations.SPAWN_SCALE_DOWN,
+    fall: AnimationDurations.FALL,
+    teleport: AnimationDurations.TELEPORT,
+    shrink: AnimationDurations.SHRINK,
+  },
+  tileColors: TileColors,
+};
 
 export enum BoosterType {
   None = "none",
@@ -21,22 +81,22 @@ export enum BoosterType {
 
 export class GameModel {
   readonly config: GameConfig;
-  static readonly MAX_SHUFFLES = GameSettings.MAX_SHUFFLES;
-  static readonly MAX_BOMB_COUNT = GameSettings.MAX_BOMB_COUNT;
-  static readonly MAX_TELEPORT_COUNT = GameSettings.MAX_TELEPORT_COUNT;
-
   private _score: number = 0;
   private _movesLeft: number;
   private _state: GameState = GameState.Playing;
-  private _shufflesLeft: number = GameModel.MAX_SHUFFLES;
+  private _shufflesLeft: number;
   private _activeBooster: BoosterType = BoosterType.None;
-  private _bombRadius: number = GameSettings.DEFAULT_BOMB_RADIUS;
-  private _bombCount: number = GameModel.MAX_BOMB_COUNT;
-  private _teleportCount: number = GameModel.MAX_TELEPORT_COUNT;
+  private _bombRadius: number;
+  private _bombCount: number;
+  private _teleportCount: number;
 
-  constructor(config: GameConfig) {
+  constructor(config: GameConfig = DEFAULT_GAME_CONFIG) {
     this.config = config;
     this._movesLeft = config.maxMoves;
+    this._shufflesLeft = config.maxShuffles;
+    this._bombRadius = config.bombRadius;
+    this._bombCount = config.maxBombCount;
+    this._teleportCount = config.maxTeleportCount;
   }
 
   get score(): number {
@@ -113,9 +173,9 @@ export class GameModel {
     this._score = 0;
     this._movesLeft = this.config.maxMoves;
     this._state = GameState.Playing;
-    this._shufflesLeft = GameModel.MAX_SHUFFLES;
+    this._shufflesLeft = this.config.maxShuffles;
     this._activeBooster = BoosterType.None;
-    this._bombCount = GameModel.MAX_BOMB_COUNT;
-    this._teleportCount = GameModel.MAX_TELEPORT_COUNT;
+    this._bombCount = this.config.maxBombCount;
+    this._teleportCount = this.config.maxTeleportCount;
   }
 }

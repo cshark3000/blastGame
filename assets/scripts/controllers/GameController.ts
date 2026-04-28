@@ -3,20 +3,12 @@ const { ccclass, property } = cc._decorator;
 import BoardView from "../views/BoardView";
 import UIController from "./UIController";
 import { GameEngine, MoveResult } from "../engine/GameEngine";
-import { GameState, BoosterType, GameConfig } from "../models/GameModel";
-import { TileType } from "../models/TileModel";
 import {
-  BoardConfig,
-  GameSettings,
-  TileColors,
-} from "../constants/GameConstants";
-
-const GAME_CONFIG: GameConfig = {
-  rows: BoardConfig.DEFAULT_ROWS,
-  cols: BoardConfig.DEFAULT_COLS,
-  targetScore: GameSettings.DEFAULT_TARGET_SCORE,
-  maxMoves: GameSettings.DEFAULT_MAX_MOVES,
-};
+  GameState,
+  BoosterType,
+  DEFAULT_GAME_CONFIG,
+} from "../models/GameModel";
+import { TileType } from "../models/TileModel";
 
 @ccclass
 export default class GameController extends cc.Component {
@@ -31,12 +23,12 @@ export default class GameController extends cc.Component {
   private _isBusy = false;
 
   onLoad() {
-    this._engine = new GameEngine(GAME_CONFIG);
+    this._engine = new GameEngine(DEFAULT_GAME_CONFIG);
     this._startGame();
   }
 
   private _startGame(): void {
-    this._engine.start([...TileColors] as any);
+    this._engine.start([...DEFAULT_GAME_CONFIG.tileColors] as any);
     this.boardView.init(this._engine.board, this._onTileClicked.bind(this));
     this.uiController.updateUI(this._engine.game);
   }

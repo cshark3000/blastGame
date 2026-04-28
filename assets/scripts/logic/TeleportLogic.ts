@@ -1,5 +1,4 @@
 import { BoardModel } from "../models/BoardModel";
-import { TileModel } from "../models/TileModel";
 import { TeleportResult } from "./ILogicResult";
 
 export class TeleportLogic {

@@ -6,7 +6,6 @@ import {
   BoosterType,
 } from "../models/GameModel";
 import { TileModel, TileType, TileColor } from "../models/TileModel";
-import { TileColors } from "../constants/GameConstants";
 import { BlastLogic } from "../logic/BlastLogic";
 import { FallLogic } from "../logic/FallLogic";
 import { ShuffleLogic } from "../logic/ShuffleLogic";
@@ -42,7 +41,7 @@ export class GameEngine {
     this._boardModel = new BoardModel(config.rows, config.cols);
     this._gameModel = new GameModel(config);
 
-    const defaultDeps = this._createDefaultDeps();
+    const defaultDeps = this._createDefaultDeps(config);
     this._deps = { ...defaultDeps, ...deps };
   }
 
@@ -53,7 +52,7 @@ export class GameEngine {
     return this._gameModel;
   }
 
-  start(colors: TileColor[] = [...TileColors] as unknown as TileColor[]): void {
+  start(colors: TileColor[]): void {
     this._gameModel.reset();
     this._boardModel.fillRandom(colors);
   }
@@ -71,7 +70,7 @@ export class GameEngine {
     }
 
     const group = this._deps.blastLogic.findGroup(this._boardModel, row, col);
-    if (group.length < BlastLogic.MIN_GROUP_SIZE) {
+    if (group.length < this._gameModel.config.minGroupSize) {
       return null;
     }
 
@@ -198,14 +197,14 @@ export class GameEngine {
     };
   }
 
-  private _createDefaultDeps(): GameEngineDeps {
+  private _createDefaultDeps(config: GameConfig): GameEngineDeps {
     return {
-      blastLogic: new BlastLogic(),
-      fallLogic: new FallLogic(),
+      blastLogic: new BlastLogic(config),
+      fallLogic: new FallLogic(config),
       shuffleLogic: new ShuffleLogic(),
-      bombLogic: new BombLogic(),
+      bombLogic: new BombLogic(config),
       teleportLogic: new TeleportLogic(),
-      superTileLogic: new SuperTileLogic(),
+      superTileLogic: new SuperTileLogic(config),
     };
   }
 }
