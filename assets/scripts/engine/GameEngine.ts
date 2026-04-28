@@ -21,6 +21,10 @@ import {
   ITeleportLogic,
   ISuperTileLogic,
 } from "../logic/ILogicInterfaces";
+import { TeleportCommand } from "../commands/TeleportCommand";
+import { MoveResult } from "../commands/IMoveCommand";
+
+export { MoveResult };
 
 export interface GameEngineDeps {
   blastLogic: IBlastLogic;
@@ -31,19 +35,11 @@ export interface GameEngineDeps {
   superTileLogic: ISuperTileLogic;
 }
 
-export interface MoveResult {
-  score: number;
-  burned: TileModel[];
-  fallen: FallResult["fallen"];
-  spawned: TileModel[];
-  superTileSpawned: TileModel | null;
-  state: GameState;
-}
-
 export class GameEngine {
   private readonly _boardModel: BoardModel;
   private readonly _gameModel: GameModel;
   private readonly _deps: GameEngineDeps;
+  private readonly _teleportCommand: TeleportCommand;
 
   constructor(config: GameConfig, deps?: Partial<GameEngineDeps>) {
     this._boardModel = new BoardModel(config.rows, config.cols);
@@ -51,6 +47,13 @@ export class GameEngine {
 
     const defaultDeps = this._createDefaultDeps(config);
     this._deps = { ...defaultDeps, ...deps };
+
+    this._teleportCommand = new TeleportCommand(
+      this._boardModel,
+      this._gameModel,
+      this._deps.teleportLogic,
+      this._deps.blastLogic
+    );
   }
 
   get board(): BoardModel {
@@ -116,28 +119,7 @@ export class GameEngine {
     rowB: number,
     colB: number,
   ): MoveResult | null {
-    const result = this._deps.teleportLogic.swap(
-      this._boardModel,
-      rowA,
-      colA,
-      rowB,
-      colB,
-    );
-    if (!result) return null;
-
-    this._gameModel.spendBooster(BoosterType.Teleport);
-
-    const hasGroup = this._deps.blastLogic.hasAnyValidGroup(this._boardModel);
-    const state = this._gameModel.evaluateState(hasGroup);
-
-    return {
-      score: 0,
-      burned: [],
-      fallen: [] as FallResult["fallen"],
-      spawned: [],
-      superTileSpawned: null,
-      state,
-    };
+    return this._teleportCommand.execute(rowA, colA, rowB, colB);
   }
 
   checkAndShuffle(): boolean {
