@@ -1,0 +1,23 @@
+{
+  "name": "blast",
+  "version": "1.0.0",
+  "description": "Match-3 головоломка с бустерами и супер-тайлами.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cshark3000/blastGame.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/cshark3000/blastGame/issues"
+  },
+  "homepage": "https://github.com/cshark3000/blastGame#readme",
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
+  }
+}
