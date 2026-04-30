@@ -19,5 +19,8 @@
   "homepage": "https://github.com/cshark3000/blastGame#readme",
   "devDependencies": {
     "gh-pages": "^6.3.0"
+  },
+  "dependencies": {
+    "es-toolkit": "^1.46.1"
   }
 }

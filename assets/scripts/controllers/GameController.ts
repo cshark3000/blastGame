@@ -19,10 +19,9 @@ export default class GameController extends cc.Component {
 
   private _engine: GameEngine;
   private _teleportFirstTile: { row: number; col: number } | null = null;
-  private _isBusy = false;
 
   onLoad() {
-    this._engine = new GameEngine(DEFAULT_GAME_CONFIG);
+    this._engine = new GameEngine(DEFAULT_GAME_CONFIG, this.boardView);
     this._startGame();
   }
 
@@ -33,16 +32,10 @@ export default class GameController extends cc.Component {
   }
 
   private async _onTileClicked(row: number, col: number): Promise<void> {
-    if (this._isBusy || !this._engine.game.isPlaying) return;
+    if (!this._engine.game.isPlaying) return;
 
     const game = this._engine.game;
 
-    if (game.activeBooster === BoosterType.Teleport) {
-      await this._handleTeleport(row, col);
-      return;
-    }
-
-    this._isBusy = true;
     const result = this._engine.handleClick(row, col);
 
     if (result) {
@@ -50,41 +43,6 @@ export default class GameController extends cc.Component {
     } else if (game.isPlaying) {
       await this.boardView.animateInvalidClick(row, col);
     }
-    this._isBusy = false;
-  }
-
-  private async _handleTeleport(row: number, col: number): Promise<void> {
-    const game = this._engine.game;
-
-    if (!this._teleportFirstTile) {
-      this._teleportFirstTile = { row, col };
-      this.boardView.highlightTile(row, col, true);
-      return;
-    }
-
-    if (
-      this._teleportFirstTile.row === row &&
-      this._teleportFirstTile.col === col
-    ) {
-      this.boardView.highlightTile(row, col, false);
-      this._teleportFirstTile = null;
-      return;
-    }
-
-    this._isBusy = true;
-    const { row: rowA, col: colA } = this._teleportFirstTile;
-
-    this.boardView.highlightTile(rowA, colA, false);
-    this._teleportFirstTile = null;
-    game.deactivateBooster();
-
-    await this.boardView.animateTeleport(rowA, colA, row, col);
-    const result = this._engine.handleTeleportSwap(rowA, colA, row, col);
-
-    if (result) {
-      await this._animateResult(result);
-    }
-    this._isBusy = false;
   }
 
   private async _animateResult(result: MoveResult): Promise<void> {

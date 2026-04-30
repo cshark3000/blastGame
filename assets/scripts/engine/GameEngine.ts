@@ -5,7 +5,7 @@ import {
   GameState,
   BoosterType,
 } from "../models/GameModel";
-import {  TileType, TileColor } from "../models/TileModel";
+import { TileType, TileColor } from "../models/TileModel";
 import { BlastLogic } from "../logic/BlastLogic";
 import { FallLogic } from "../logic/FallLogic";
 import { ShuffleLogic } from "../logic/ShuffleLogic";
@@ -25,6 +25,7 @@ import { NormalClickCommand } from "../commands/NormalClickCommand";
 import { BombCommand } from "../commands/BombCommand";
 import { SuperTileCommand } from "../commands/SuperTileCommand";
 import { MoveResult } from "../commands/IMoveCommand";
+import BoardView from "../views/BoardView";
 
 export { MoveResult };
 
@@ -35,6 +36,7 @@ export interface GameEngineDeps {
   bombLogic: IBombLogic;
   teleportLogic: ITeleportLogic;
   superTileLogic: ISuperTileLogic;
+  boardView: BoardView;
 }
 
 export class GameEngine {
@@ -46,18 +48,23 @@ export class GameEngine {
   private readonly _bombCommand: BombCommand;
   private readonly _superTileCommand: SuperTileCommand;
 
-  constructor(config: GameConfig, deps?: Partial<GameEngineDeps>) {
+  constructor(
+    config: GameConfig,
+    boardView: BoardView,
+    deps?: Partial<GameEngineDeps>,
+  ) {
     this._boardModel = new BoardModel(config.rows, config.cols);
     this._gameModel = new GameModel(config);
 
-    const defaultDeps = this._createDefaultDeps(config);
+    const defaultDeps = this._createDefaultDeps(config, boardView);
     this._deps = { ...defaultDeps, ...deps };
 
     this._teleportCommand = new TeleportCommand(
       this._boardModel,
       this._gameModel,
       this._deps.teleportLogic,
-      this._deps.blastLogic
+      this._deps.blastLogic,
+      this._deps.boardView,
     );
 
     this._normalClickCommand = new NormalClickCommand(
@@ -65,7 +72,7 @@ export class GameEngine {
       this._gameModel,
       this._deps.blastLogic,
       this._deps.fallLogic,
-      this._deps.superTileLogic
+      this._deps.superTileLogic,
     );
 
     this._bombCommand = new BombCommand(
@@ -73,7 +80,7 @@ export class GameEngine {
       this._gameModel,
       this._deps.bombLogic,
       this._deps.blastLogic,
-      this._deps.fallLogic
+      this._deps.fallLogic,
     );
 
     this._superTileCommand = new SuperTileCommand(
@@ -81,7 +88,7 @@ export class GameEngine {
       this._gameModel,
       this._deps.blastLogic,
       this._deps.fallLogic,
-      this._deps.superTileLogic
+      this._deps.superTileLogic,
     );
   }
 
@@ -102,7 +109,7 @@ export class GameEngine {
     if (!tile) return null;
 
     if (this._gameModel.activeBooster === BoosterType.Teleport) {
-      return null;
+      return this._teleportCommand.execute(row, col);
     }
 
     if (this._gameModel.activeBooster === BoosterType.Bomb) {
@@ -122,15 +129,6 @@ export class GameEngine {
     return this._normalClickCommand.execute(tile, group);
   }
 
-  handleTeleportSwap(
-    rowA: number,
-    colA: number,
-    rowB: number,
-    colB: number,
-  ): MoveResult | null {
-    return this._teleportCommand.execute(rowA, colA, rowB, colB);
-  }
-
   checkAndShuffle(): boolean {
     while (!this._deps.blastLogic.hasAnyValidGroup(this._boardModel)) {
       const canShuffle = this._gameModel.useShuffle();
@@ -146,7 +144,10 @@ export class GameEngine {
     return { hasGroup, state };
   }
 
-  private _createDefaultDeps(config: GameConfig): GameEngineDeps {
+  private _createDefaultDeps(
+    config: GameConfig,
+    boardView: BoardView,
+  ): GameEngineDeps {
     return {
       blastLogic: new BlastLogic(config),
       fallLogic: new FallLogic(config),
@@ -154,6 +155,7 @@ export class GameEngine {
       bombLogic: new BombLogic(config),
       teleportLogic: new TeleportLogic(),
       superTileLogic: new SuperTileLogic(config),
+      boardView: boardView,
     };
   }
 }

@@ -14,7 +14,7 @@ export default class BoardView extends cc.Component {
   tileSize: number = 80;
 
   @property
-  tileGap: number = 4;
+  tileGap: number = 0;
 
   private _pool: TilePool;
   private _tileViews: Map<string, TileView> = new Map();
