@@ -24,6 +24,7 @@
 /local
 /library
 /temp
+/.agents
 
 npm-debug.log*
 yarn-debug.log*
@@ -31,3 +32,4 @@ yarn-error.log*
 
 # # Нежелательные к изменению файлы
 # server/data.json
+.gitignore
