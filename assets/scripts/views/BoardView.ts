@@ -42,13 +42,18 @@ export default class BoardView extends cc.Component {
     }
   }
 
+  private _createTileViewOnly(tile: TileModel): TileView {
+    const view = this._pool.get();
+    view.init(tile, (r, c) => this._onTileClicked(r, c), this.tileSize + this.hitAreaOverlap);
+    return view;
+  }
+
   private _createTileView(
     tile: TileModel,
     totalRows: number,
     totalCols: number,
   ): TileView {
-    const view = this._pool.get();
-    view.init(tile, (r, c) => this._onTileClicked(r, c), this.tileSize + this.hitAreaOverlap);
+    const view = this._createTileViewOnly(tile);
     view.node.setPosition(
       this._tilePosition(tile.row, tile.col, totalRows, totalCols),
     );
@@ -112,9 +117,33 @@ export default class BoardView extends cc.Component {
   }
 
   async animateSpawn(spawned: TileModel[]): Promise<void> {
+    const step = this.tileSize + this.tileGap;
+    const boardTopY = ((this._boardRows - 1) / 2) * step;
+    const startY = boardTopY + step;
+    
     const promises = spawned.map((tile) => {
-      const view = this._createTileView(tile, 9, 7);
-      return view.playSpawnAnimation();
+      const view = this._createTileViewOnly(tile);
+      
+      const targetPos = this._tilePosition(
+        tile.row,
+        tile.col,
+        this._boardRows,
+        this._boardCols,
+      );
+      
+      view.node.setPosition(cc.v2(targetPos.x, startY));
+      
+      this._tileViews.set(this._key(tile.row, tile.col), view);
+      
+      const fallDistance = startY - targetPos.y;
+      const duration = Math.min(0.15, 0.15 + (fallDistance / (step * 8)));
+      
+      return new Promise<void>((resolve) => {
+        cc.tween(view.node)
+          .to(duration, { position: cc.v3(targetPos.x, targetPos.y, 0) })
+          .call(resolve)
+          .start();
+      });
     });
     await Promise.all(promises);
   }
