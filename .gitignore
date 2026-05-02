@@ -25,6 +25,7 @@
 /library
 /temp
 /.agents
+/.opencode/agents
 
 npm-debug.log*
 yarn-debug.log*
