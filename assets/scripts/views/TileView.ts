@@ -69,8 +69,7 @@ export default class TileView extends cc.Component {
     this.node.opacity = 0;
     return new Promise((resolve) => {
       cc.tween(this.node)
-        .to(0.2, { scale: 1.1, opacity: 255 }, { easing: "backOut" })
-        .to(0.1, { scale: 1 })
+        .to(0.1, { scale: 1, opacity: 255 }, { easing: "backOut" })
         .call(resolve)
         .start();
     });

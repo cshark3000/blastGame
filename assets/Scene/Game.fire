@@ -1280,7 +1280,8 @@
       "__uuid__": "43fb8b2d-5e1a-4620-bf4c-7eff35164593"
     },
     "tileSize": 100,
-    "tileGap": 8,
+    "tileGap": 0,
+    "hitAreaOverlap": 2,
     "_id": "04nEu6pCZGJKNrZK1F5G8+"
   },
   {

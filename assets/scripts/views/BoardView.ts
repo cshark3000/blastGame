@@ -100,7 +100,7 @@ export default class BoardView extends cc.Component {
       return new Promise<void>((resolve) => {
         cc.tween(view.node)
           .to(
-            0.25,
+            0.15,
             { position: cc.v3(targetPos.x, targetPos.y, 0) },
             { easing: "cubicIn" },
           )
