@@ -34,12 +34,17 @@ export default class TileView extends cc.Component {
     this.node.on(cc.Node.EventType.TOUCH_END, this._handleClick, this);
   }
 
-  init(model: TileModel, onClick: (r: number, c: number) => void): void {
+  init(model: TileModel, onClick: (r: number, c: number) => void, size?: number): void {
     this._model = model;
     this._onClick = onClick;
     this.node.opacity = 255;
     this.node.scale = 1;
     this.node.color = cc.color(255, 255, 255);
+
+    if (size !== undefined) {
+      this.node.width = size;
+      this.node.height = size;
+    }
 
     const entry = this.colorMap.find((e) => e.color === model.color);
     if (entry && this.sprite) this.sprite.spriteFrame = entry.frame;

@@ -16,6 +16,9 @@ export default class BoardView extends cc.Component {
   @property
   tileGap: number = 0;
 
+  @property
+  hitAreaOverlap: number = 2;
+
   private _pool: TilePool;
   private _tileViews: Map<string, TileView> = new Map();
   private _onTileClicked: (row: number, col: number) => void;
@@ -45,7 +48,7 @@ export default class BoardView extends cc.Component {
     totalCols: number,
   ): TileView {
     const view = this._pool.get();
-    view.init(tile, (r, c) => this._onTileClicked(r, c));
+    view.init(tile, (r, c) => this._onTileClicked(r, c), this.tileSize + this.hitAreaOverlap);
     view.node.setPosition(
       this._tilePosition(tile.row, tile.col, totalRows, totalCols),
     );
@@ -66,7 +69,9 @@ export default class BoardView extends cc.Component {
   }
 
   async animateBurn(tiles: TileModel[]): Promise<void> {
-    const promises = tiles.map((tile) => {
+    if (tiles.length === 0) return;
+
+    const promises = tiles.map((tile, index) => {
       const view = this._tileViews.get(this._key(tile.row, tile.col));
       if (!view) return Promise.resolve();
       this._tileViews.delete(this._key(tile.row, tile.col));
@@ -78,6 +83,8 @@ export default class BoardView extends cc.Component {
   async animateFall(
     fallen: Array<{ tile: TileModel; fromRow: number; toRow: number }>,
   ): Promise<void> {
+    if (fallen.length === 0) return;
+
     const promises = fallen.map(({ tile, fromRow, toRow }) => {
       const view = this._tileViews.get(this._key(fromRow, tile.col));
       if (!view) return Promise.resolve();
@@ -130,12 +137,6 @@ export default class BoardView extends cc.Component {
     await Promise.all(shrinkPromises);
 
     this._tileViews.clear();
-    for (let r = 0; r < board.rows; r++) {
-      for (let c = 0; c < board.cols; c++) {
-        const tile = board.getTile(r, c);
-        if (!tile) continue;
-      }
-    }
 
     this._tileViews.forEach((v) => this._pool.put(v));
     this._tileViews.clear();
@@ -161,21 +162,37 @@ export default class BoardView extends cc.Component {
       this._boardCols,
     );
 
+    const step = this.tileSize + this.tileGap;
+    const bombSize = (radius * 2 + 1) * step;
+
+    const ring = new cc.Node("BombRing");
+    ring.parent = this.node;
+    ring.setPosition(centerPos.x, centerPos.y);
+    ring.scale = 0;
+
+    ring.addComponent(cc.Sprite);
+    ring.color = cc.color(255, 165, 0);
+    ring.width = bombSize;
+    ring.height = bombSize;
+    ring.opacity = 220;
+
     const flash = new cc.Node("BombFlash");
     flash.parent = this.node;
     flash.setPosition(centerPos.x, centerPos.y);
+    flash.scale = 0;
 
-    const sprite = flash.addComponent(cc.Sprite);
-    flash.color = cc.color(255, 200, 0);
-    flash.width = (radius * 2 + 1) * (this.tileSize + this.tileGap);
-    flash.height = flash.width;
-    flash.opacity = 200;
+    flash.addComponent(cc.Sprite);
+    flash.color = cc.color(255, 255, 200);
+    flash.width = bombSize * 0.6;
+    flash.height = bombSize * 0.6;
+    flash.opacity = 255;
 
     await new Promise<void>((resolve) => {
       cc.tween(flash)
         .to(0.1, { scale: 1.3, opacity: 255 })
         .to(0.2, { scale: 0, opacity: 0 })
         .call(() => {
+          ring.destroy();
           flash.destroy();
           resolve();
         })

@@ -1,12 +1,3 @@
-import {
-  GameSettings,
-  TileColors,
-  Scoring,
-  AnimationDurations,
-  BoardLogic,
-  BoardConfig,
-} from "../constants/GameConstants";
-
 export enum GameState {
   Playing = "playing",
   Win = "win",
@@ -44,33 +35,33 @@ export interface GameConfig {
 }
 
 export const DEFAULT_GAME_CONFIG: GameConfig = {
-  rows: BoardConfig.DEFAULT_ROWS,
-  cols: BoardConfig.DEFAULT_COLS,
-  targetScore: GameSettings.DEFAULT_TARGET_SCORE,
-  maxMoves: GameSettings.DEFAULT_MAX_MOVES,
-  maxShuffles: GameSettings.MAX_SHUFFLES,
-  maxBombCount: GameSettings.MAX_BOMB_COUNT,
-  maxTeleportCount: GameSettings.MAX_TELEPORT_COUNT,
-  bombRadius: GameSettings.DEFAULT_BOMB_RADIUS,
-  minGroupSize: BoardLogic.MIN_GROUP_SIZE,
-  superTileThreshold: BoardLogic.SUPER_TILE_THRESHOLD,
-  superTileRadius: BoardLogic.SUPER_TILE_RADIUS,
+  rows: 9,
+  cols: 7,
+  targetScore: 5000,
+  maxMoves: 25,
+  maxShuffles: 3,
+  maxBombCount: 3,
+  maxTeleportCount: 5,
+  bombRadius: 2,
+  minGroupSize: 3,
+  superTileThreshold: 5,
+  superTileRadius: 2,
   scoring: {
-    basePointsPerTile: Scoring.BASE_POINTS_PER_TILE,
-    bonusPointsPerExtra: Scoring.BONUS_POINTS_PER_EXTRA,
-    bombPointsPerTile: Scoring.BOMB_POINTS_PER_TILE,
-    superTilePointsPerTile: Scoring.SUPER_TILE_POINTS_PER_TILE,
+    basePointsPerTile: 10,
+    bonusPointsPerExtra: 5,
+    bombPointsPerTile: 15,
+    superTilePointsPerTile: 20,
   },
   animationDurations: {
-    burnScaleUp: AnimationDurations.BURN_SCALE_UP,
-    burnScaleDown: AnimationDurations.BURN_SCALE_DOWN,
-    spawnScaleUp: AnimationDurations.SPAWN_SCALE_UP,
-    spawnScaleDown: AnimationDurations.SPAWN_SCALE_DOWN,
-    fall: AnimationDurations.FALL,
-    teleport: AnimationDurations.TELEPORT,
-    shrink: AnimationDurations.SHRINK,
+    burnScaleUp: 0.1,
+    burnScaleDown: 0.2,
+    spawnScaleUp: 0.2,
+    spawnScaleDown: 0.1,
+    fall: 0.25,
+    teleport: 0.3,
+    shrink: 0.15,
   },
-  tileColors: TileColors,
+  tileColors: ["red", "blue", "green", "yellow", "purple"] as const,
 };
 
 export enum BoosterType {

@@ -58,14 +58,23 @@ export class BlastLogic implements IBlastLogic {
   }
 
   hasAnyValidGroup(board: BoardModel): boolean {
+    const visited = new Set<string>();
+
     for (let r = 0; r < board.rows; r++) {
       for (let c = 0; c < board.cols; c++) {
+        const key = this._key(r, c);
+        if (visited.has(key)) continue;
+
         const tile = board.getTile(r, c);
         if (!tile) continue;
 
         if (tile.type === TileType.Super) return true;
 
         const group = this.findGroup(board, r, c);
+        for (const g of group) {
+          visited.add(this._key(g.row, g.col));
+        }
+
         if (group.length >= this._config.minGroupSize) return true;
       }
     }

@@ -32,6 +32,22 @@ export default class UIController extends cc.Component {
 
   onLoad() {
     this.hidePopups();
+    this._ensureLabelAlignment();
+  }
+
+  private _ensureLabelAlignment(): void {
+    if (this.movesLabel) {
+      this.movesLabel.horizontalAlign = cc.Label.HorizontalAlign.CENTER;
+      this.movesLabel.verticalAlign = cc.Label.VerticalAlign.CENTER;
+    }
+    if (this.scoreLabel) {
+      this.scoreLabel.horizontalAlign = cc.Label.HorizontalAlign.CENTER;
+      this.scoreLabel.verticalAlign = cc.Label.VerticalAlign.CENTER;
+    }
+    if (this.targetLabel) {
+      this.targetLabel.horizontalAlign = cc.Label.HorizontalAlign.CENTER;
+      this.targetLabel.verticalAlign = cc.Label.VerticalAlign.CENTER;
+    }
   }
 
   updateUI(model: GameModel): void {

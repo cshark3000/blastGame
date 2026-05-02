@@ -34,13 +34,11 @@ export default class GameController extends cc.Component {
   private async _onTileClicked(row: number, col: number): Promise<void> {
     if (!this._engine.game.isPlaying) return;
 
-    const game = this._engine.game;
-
     const result = this._engine.handleClick(row, col);
 
     if (result) {
       await this._animateResult(result);
-    } else if (game.isPlaying) {
+    } else if (this._engine.game.isPlaying) {
       await this.boardView.animateInvalidClick(row, col);
     }
   }
