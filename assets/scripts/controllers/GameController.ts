@@ -35,6 +35,13 @@ export default class GameController extends cc.Component {
     if (!this._engine.game.isPlaying) return;
 
     const result = this._engine.handleClick(row, col);
+    console.log(`clik res:`);
+    console.log(result);
+     console.log(`____________`);
+      console.log(`////////////`);
+       console.log(`////////////`);
+     console.log(`BOARD AFTER CLICK:`);
+      console.log(this._engine.board.grid);
 
     if (result) {
       await this._animateResult(result);
@@ -44,21 +51,46 @@ export default class GameController extends cc.Component {
   }
 
   private async _animateResult(result: MoveResult): Promise<void> {
-    await this.boardView.animateBurn(result.burned);
-
-    if (result.burned.length > 0) {
-      const first = result.burned[0];
-      if (this._engine.game.activeBooster === BoosterType.Bomb) {
-        await this.boardView.animateBomb(
-          first.row,
-          first.col,
-          this._engine.game.bombRadius,
-        );
+    // Если есть каскады, анимируем их по очереди
+    if (result.cascades && result.cascades.length > 0) {
+      for (let i = 0; i < result.cascades.length; i++) {
+        const cascade = result.cascades[i];
+        
+        // Анимация сжигания
+        await this.boardView.animateBurn(cascade.burned);
+        
+        // Показываем комбо, если это каскад (не первый клик)
+        if (i > 0) {
+          await this.uiController.showCombo(i, cascade.score);
+        }
+        
+        // Небольшая задержка между каскадами для визуального эффекта
+        if (i < result.cascades.length - 1) {
+          await new Promise(resolve => setTimeout(resolve, 100));
+        }
       }
-    }
 
-    await this.boardView.animateFall(result.fallen);
-    await this.boardView.animateSpawn(result.spawned);
+      // Анимация падения и спавна (используем данные из последнего каскада или общие)
+      await this.boardView.animateFall(result.fallen);
+      await this.boardView.animateSpawn(result.spawned);
+    } else {
+      // Старый код для обратной совместимости
+      await this.boardView.animateBurn(result.burned);
+
+      if (result.burned.length > 0) {
+        const first = result.burned[0];
+        if (this._engine.game.activeBooster === BoosterType.Bomb) {
+          await this.boardView.animateBomb(
+            first.row,
+            first.col,
+            this._engine.game.bombRadius,
+          );
+        }
+      }
+
+      await this.boardView.animateFall(result.fallen);
+      await this.boardView.animateSpawn(result.spawned);
+    }
 
     if (result.superTileSpawned) {
       await this.boardView.animateSuperTileSpawn(result.superTileSpawned);

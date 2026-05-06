@@ -14,6 +14,7 @@ export interface GameConfig {
   maxTeleportCount: number;
   bombRadius: number;
   minGroupSize: number;
+  cascadeMinGroupSize: number;
   superTileThreshold: number;
   superTileRadius: number;
   scoring: {
@@ -21,6 +22,8 @@ export interface GameConfig {
     bonusPointsPerExtra: number;
     bombPointsPerTile: number;
     superTilePointsPerTile: number;
+    cascadeMultiplier: number;
+    cascadeBonusPerLevel: number;
   };
   animationDurations: {
     burnScaleUp: number;
@@ -35,8 +38,8 @@ export interface GameConfig {
 }
 
 export const DEFAULT_GAME_CONFIG: GameConfig = {
-  rows: 9,
-  cols: 7,
+  rows: 5,
+  cols: 5,
   targetScore: 5000,
   maxMoves: 25,
   maxShuffles: 3,
@@ -44,6 +47,7 @@ export const DEFAULT_GAME_CONFIG: GameConfig = {
   maxTeleportCount: 5,
   bombRadius: 2,
   minGroupSize: 3,
+  cascadeMinGroupSize: 4,
   superTileThreshold: 5,
   superTileRadius: 2,
   scoring: {
@@ -51,6 +55,8 @@ export const DEFAULT_GAME_CONFIG: GameConfig = {
     bonusPointsPerExtra: 5,
     bombPointsPerTile: 15,
     superTilePointsPerTile: 20,
+    cascadeMultiplier: 0.5,
+    cascadeBonusPerLevel: 0.25,
   },
   animationDurations: {
     burnScaleUp: 0.1,
@@ -61,7 +67,7 @@ export const DEFAULT_GAME_CONFIG: GameConfig = {
     teleport: 0.3,
     shrink: 0.15,
   },
-  tileColors: ["red", "blue", "green", "yellow", "purple"] as const,
+  tileColors: ["purple", "blue", "green", "yellow", "purple"] as const,
 };
 
 export enum BoosterType {
@@ -120,6 +126,19 @@ export class GameModel {
 
   addScore(points: number): void {
     this._score += points;
+  }
+
+  /**
+   * Добавляет очки с учетом каскадного множителя
+   * @param points Базовые очки
+   * @param cascadeLevel Уровень каскада (0 = первый клик, 1+ = каскадные удаления)
+   * @returns Реально начисленные очки
+   */
+  addCascadeScore(points: number, cascadeLevel: number): number {
+    const multiplier = 1 + (cascadeLevel * this.config.scoring.cascadeBonusPerLevel);
+    const finalPoints = Math.floor(points * multiplier);
+    this._score += finalPoints;
+    return finalPoints;
   }
 
   spendMove(): void {

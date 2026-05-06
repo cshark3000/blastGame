@@ -12,6 +12,7 @@ export class FallLogic implements IFallLogic {
   }
 
   applyGravity(board: BoardModel): FallResult {
+    console.log(`apply gravity`);
     const fallen: FallResult["fallen"] = [];
     const spawned: TileModel[] = [];
 
@@ -19,6 +20,8 @@ export class FallLogic implements IFallLogic {
       const colResult = this._processColumn(board, c);
       fallen.push(...colResult.fallen);
       spawned.push(...colResult.spawned);
+       console.log(`colRes for ${c} column:`);
+        console.log(colResult);
     }
 
     return { fallen, spawned };

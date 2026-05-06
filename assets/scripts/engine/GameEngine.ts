@@ -105,6 +105,7 @@ export class GameEngine {
   }
 
   handleClick(row: number, col: number): MoveResult | null {
+    console.log('click');
     const tile = this._boardModel.getTile(row, col);
     if (!tile) return null;
 
@@ -121,7 +122,14 @@ export class GameEngine {
       return this._superTileCommand.execute(row, col);
     }
 
-    const group = this._deps.blastLogic.findGroup(this._boardModel, row, col);
+    const group = this._deps.blastLogic.findGroup(
+      this._boardModel,
+      row,
+      col,
+      this._gameModel.config.minGroupSize,
+    );
+    console.log(`group:`);
+    console.log(group);
     if (group.length < this._gameModel.config.minGroupSize) {
       return null;
     }
@@ -130,7 +138,10 @@ export class GameEngine {
   }
 
   checkAndShuffle(): boolean {
-    while (!this._deps.blastLogic.hasAnyValidGroup(this._boardModel)) {
+    while (!this._deps.blastLogic.hasAnyValidGroup(
+      this._boardModel,
+      this._gameModel.config.minGroupSize,
+    )) {
       const canShuffle = this._gameModel.useShuffle();
       if (!canShuffle) return false;
       this._deps.shuffleLogic.shuffle(this._boardModel);
@@ -139,7 +150,11 @@ export class GameEngine {
   }
 
   finalizeMove(): { hasValidGroup: boolean; state: GameState } {
-    const hasGroup = this._deps.blastLogic.hasAnyValidGroup(this._boardModel);
+    // Проверяем наличие групп для обычного клика (minGroupSize = 3)
+    const hasGroup = this._deps.blastLogic.hasAnyValidGroup(
+      this._boardModel,
+      this._gameModel.config.minGroupSize,
+    );
     const state = this._gameModel.evaluateState(hasGroup);
     return { hasGroup, state };
   }

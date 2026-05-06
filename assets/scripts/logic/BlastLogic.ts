@@ -11,7 +11,7 @@ export class BlastLogic implements IBlastLogic {
     this._config = config;
   }
 
-  findGroup(board: BoardModel, row: number, col: number): TileModel[] {
+  findGroup(board: BoardModel, row: number, col: number, minGroupSize?: number): TileModel[] {
     const target = board.getTile(row, col);
     if (!target) return [];
 
@@ -45,6 +45,8 @@ export class BlastLogic implements IBlastLogic {
       }
     }
 
+    const minSize = minGroupSize ?? this._config.minGroupSize;
+    if (group.length < minSize) return [];
     return group;
   }
 
@@ -57,8 +59,10 @@ export class BlastLogic implements IBlastLogic {
     return { burned: group, score };
   }
 
-  hasAnyValidGroup(board: BoardModel): boolean {
+  hasAnyValidGroup(board: BoardModel, minGroupSize?: number): boolean {
+     console.log(`hasAnyValidGrpup`);
     const visited = new Set<string>();
+    const minSize = minGroupSize ?? this._config.minGroupSize;
 
     for (let r = 0; r < board.rows; r++) {
       for (let c = 0; c < board.cols; c++) {
@@ -70,12 +74,12 @@ export class BlastLogic implements IBlastLogic {
 
         if (tile.type === TileType.Super) return true;
 
-        const group = this.findGroup(board, r, c);
+        const group = this.findGroup(board, r, c, minSize);
         for (const g of group) {
           visited.add(this._key(g.row, g.col));
         }
 
-        if (group.length >= this._config.minGroupSize) return true;
+        if (group.length >= minSize) return true;
       }
     }
     return false;

@@ -7,9 +7,9 @@ import { TeleportResult } from "./ILogicResult";
 import { SuperTileResult } from "./ILogicResult";
 
 export interface IBlastLogic {
-  findGroup(board: BoardModel, row: number, col: number): TileModel[];
+  findGroup(board: BoardModel, row: number, col: number, groupSize?: number): TileModel[];
   burn(board: BoardModel, group: TileModel[]): BlastResult;
-  hasAnyValidGroup(board: BoardModel): boolean;
+  hasAnyValidGroup(board: BoardModel, groupSize?:number): boolean;
 }
 
 export interface IFallLogic {

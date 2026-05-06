@@ -9,6 +9,14 @@ import { ISuperTileLogic } from "../logic/ILogicInterfaces";
 import { ITeleportLogic } from "../logic/ILogicInterfaces";
 import BoardView from "../views/BoardView";
 
+export interface CascadeData {
+  cascadeLevel: number;
+  burned: TileModel[];
+  fallen: FallResult["fallen"];
+  spawned: TileModel[];
+  score: number;
+}
+
 export interface MoveResult {
   score: number;
   burned: TileModel[];
@@ -17,6 +25,7 @@ export interface MoveResult {
   superTileSpawned: TileModel | null;
   state: GameState;
   teleportFirstTile?: { row: number; col: number } | null;
+  cascades?: CascadeData[];
 }
 
 export interface IMoveCommandDependencies {

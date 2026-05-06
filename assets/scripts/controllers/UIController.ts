@@ -30,6 +30,9 @@ export default class UIController extends cc.Component {
   @property(cc.Label)
   teleportCountLabel: cc.Label;
 
+  @property(cc.Label)
+  comboLabel: cc.Label;
+
   onLoad() {
     this.hidePopups();
     this._ensureLabelAlignment();
@@ -56,6 +59,31 @@ export default class UIController extends cc.Component {
     if (this.targetLabel)
       this.targetLabel.string = "/ " + String(model.config.targetScore);
     this.updateBoosterButtons(model);
+  }
+
+  /**
+   * Показывает комбо-текст при каскадном удалении
+   */
+  async showCombo(comboLevel: number, score: number): Promise<void> {
+    if (!this.comboLabel) return;
+
+    this.comboLabel.node.active = true;
+    this.comboLabel.string = `Combo x${comboLevel + 1}! +${score}`;
+    this.comboLabel.node.scale = 0;
+    this.comboLabel.node.opacity = 255;
+
+    return new Promise((resolve) => {
+      cc.tween(this.comboLabel.node)
+        .to(0.2, { scale: 1.3 }, { easing: "backOut" })
+        .to(0.15, { scale: 1.0 })
+        .delay(0.5)
+        .to(0.3, { opacity: 0 })
+        .call(() => {
+          this.comboLabel.node.active = false;
+          resolve();
+        })
+        .start();
+    });
   }
 
   updateBoosterButtons(model: GameModel): void {
