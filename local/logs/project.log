@@ -1,0 +1,291 @@
+2026-05-10T01:42:27.761Z - success: protocol editor-framework registered
+2026-05-10T01:42:27.762Z - success: protocol app registered
+2026-05-10T01:42:27.762Z - success: protocol theme registered
+2026-05-10T01:42:27.762Z - success: protocol packages registered
+2026-05-10T01:42:27.790Z - normal: Load ~/.CocosCreator/settings.json
+2026-05-10T01:42:27.821Z - success: protocol uuid registerred
+2026-05-10T01:42:27.821Z - success: protocol db registerred
+2026-05-10T01:42:27.821Z - success: protocol thumbnail registerred
+2026-05-10T01:42:27.976Z - normal: Initializing Asset Database
+2026-05-10T01:42:27.980Z - normal: checking language setting...
+2026-05-10T01:42:27.980Z - normal: Language: en
+2026-05-10T01:42:27.983Z - success: protocol unpack registerred
+2026-05-10T01:42:27.983Z - success: protocol disable-commonjs registerred
+2026-05-10T01:42:29.999Z - normal: connected!
+2026-05-10T01:42:30.615Z - normal: Check project /Users/krierr/Desktop/blast
+2026-05-10T01:42:30.616Z - normal: Initializing project /Users/krierr/Desktop/blast
+2026-05-10T01:42:30.950Z - success: adapters loaded
+2026-05-10T01:42:30.954Z - success: asset-db-debugger loaded
+2026-05-10T01:42:31.073Z - success: fb-audience-network loaded
+2026-05-10T01:42:31.149Z - success: fb-live-stream loaded
+2026-05-10T01:42:31.153Z - success: google-play-instant loaded
+2026-05-10T01:42:31.154Z - success: jsb-adapter loaded
+2026-05-10T01:42:31.159Z - success: package-manager loaded
+2026-05-10T01:42:31.160Z - success: runtime-adapters loaded
+2026-05-10T01:42:31.165Z - success: runtime-dev-tools loaded
+2026-05-10T01:42:31.169Z - success: ui-kit-preview-extra loaded
+2026-05-10T01:42:31.174Z - success: ui-kit-preview loaded
+2026-05-10T01:42:32.385Z - success: alipay-minigame loaded
+2026-05-10T01:42:32.397Z - success: assets loaded
+2026-05-10T01:42:32.402Z - success: baidugame-opendata loaded
+2026-05-10T01:42:32.405Z - success: baidugame loaded
+2026-05-10T01:42:32.409Z - success: builder loaded
+2026-05-10T01:42:32.413Z - success: bytedance-opendata loaded
+2026-05-10T01:42:32.416Z - success: bytedance loaded
+2026-05-10T01:42:32.421Z - success: channel-upload-tools loaded
+2026-05-10T01:42:32.639Z - success: cloud-function loaded
+2026-05-10T01:42:32.988Z - success: cocos-services loaded
+2026-05-10T01:42:32.992Z - success: console loaded
+2026-05-10T01:42:32.997Z - success: curve-editor loaded
+2026-05-10T01:42:33.011Z - success: fb-instant-games loaded
+2026-05-10T01:42:33.015Z - success: game-window loaded
+2026-05-10T01:42:33.017Z - success: google-instant-games loaded
+2026-05-10T01:42:33.028Z - success: harmonyos-next loaded
+2026-05-10T01:42:33.036Z - success: hierarchy loaded
+2026-05-10T01:42:33.045Z - success: honor-minigame loaded
+2026-05-10T01:42:33.048Z - success: huawei-agc loaded
+2026-05-10T01:42:33.055Z - success: huawei-runtime loaded
+2026-05-10T01:42:33.060Z - success: inspector loaded
+2026-05-10T01:42:33.080Z - success: cpk-publish loaded
+2026-05-10T01:42:33.081Z - success: keystore loaded
+2026-05-10T01:42:33.105Z - success: link-sure-runtime loaded
+2026-05-10T01:42:33.124Z - success: migu-runtime loaded
+2026-05-10T01:42:33.137Z - success: node-library loaded
+2026-05-10T01:42:33.138Z - success: open-recent-items loaded
+2026-05-10T01:42:33.145Z - success: oppo-runtime loaded
+2026-05-10T01:42:33.148Z - success: package-asset loaded
+2026-05-10T01:42:33.150Z - success: preferences loaded
+2026-05-10T01:42:33.155Z - success: project-importer loaded
+2026-05-10T01:42:33.159Z - success: project-settings loaded
+2026-05-10T01:42:33.176Z - success: qtt-runtime loaded
+2026-05-10T01:42:33.187Z - success: scene loaded
+2026-05-10T01:42:33.188Z - success: simulator-debugger loaded
+2026-05-10T01:42:33.189Z - success: sprite-editor loaded
+2026-05-10T01:42:33.271Z - success: store loaded
+2026-05-10T01:42:33.276Z - success: taobao-creativeapp loaded
+2026-05-10T01:42:33.281Z - success: taobao-minigame loaded
+2026-05-10T01:42:33.288Z - success: timeline loaded
+2026-05-10T01:42:33.295Z - success: vivo-runtime loaded
+2026-05-10T01:42:33.300Z - success: wechatgame-opendata loaded
+2026-05-10T01:42:33.307Z - success: wechatgame loaded
+2026-05-10T01:42:33.312Z - success: xiaomi-runtime loaded
+2026-05-10T01:42:33.313Z - success: preview server running at http://localhost:7456
+2026-05-10T01:42:34.232Z - normal: Initializing Cocos2d
+2026-05-10T01:42:34.562Z - normal: Initializing engine extends
+2026-05-10T01:42:36.740Z - normal: Loading packages
+2026-05-10T01:42:36.743Z - normal: Run Application
+2026-05-10T01:42:38.792Z - info: Cocos Service load base data!
+2026-05-10T01:42:41.849Z - success: cloud-function unloaded
+2026-05-10T01:42:41.983Z - warn: Please specifiy a default value for "ColorEntry.frame" at its declaration:
+ 
+// Before:
+@property(...)
+myProp;
+// After:
+@property(...)
+myProp = 0;
+2026-05-10T01:42:41.983Z - warn: The type of "ColorEntry.color" must be cc.String, not String.
+2026-05-10T01:42:41.984Z - warn: No needs to indicate the 'cc.String' attribute for "ColorEntry.color", which its default value is type of String.
+2026-05-10T01:42:41.984Z - warn: Please specifiy a default value for "BoardView.tilePrefab" at its declaration:
+ 
+// Before:
+@property(...)
+myProp;
+// After:
+@property(...)
+myProp = 0;
+2026-05-10T01:42:41.984Z - warn: Please specifiy a default value for "UIController.scoreLabel" at its declaration:
+ 
+// Before:
+@property(...)
+myProp;
+// After:
+@property(...)
+myProp = 0;
+2026-05-10T01:42:41.984Z - warn: Please specifiy a default value for "UIController.movesLabel" at its declaration:
+ 
+// Before:
+@property(...)
+myProp;
+// After:
+@property(...)
+myProp = 0;
+2026-05-10T01:42:41.985Z - warn: Please specifiy a default value for "UIController.targetLabel" at its declaration:
+ 
+// Before:
+@property(...)
+myProp;
+// After:
+@property(...)
+myProp = 0;
+2026-05-10T01:42:41.985Z - warn: Please specifiy a default value for "UIController.winPopup" at its declaration:
+ 
+// Before:
+@property(...)
+myProp;
+// After:
+@property(...)
+myProp = 0;
+2026-05-10T01:42:41.985Z - warn: Please specifiy a default value for "UIController.losePopup" at its declaration:
+ 
+// Before:
+@property(...)
+myProp;
+// After:
+@property(...)
+myProp = 0;
+2026-05-10T01:42:41.985Z - warn: Please specifiy a default value for "UIController.bombButton" at its declaration:
+ 
+// Before:
+@property(...)
+myProp;
+// After:
+@property(...)
+myProp = 0;
+2026-05-10T01:42:41.986Z - warn: Please specifiy a default value for "UIController.bombCountLabel" at its declaration:
+ 
+// Before:
+@property(...)
+myProp;
+// After:
+@property(...)
+myProp = 0;
+2026-05-10T01:42:41.986Z - warn: Please specifiy a default value for "UIController.teleportButton" at its declaration:
+ 
+// Before:
+@property(...)
+myProp;
+// After:
+@property(...)
+myProp = 0;
+2026-05-10T01:42:41.986Z - warn: Please specifiy a default value for "UIController.teleportCountLabel" at its declaration:
+ 
+// Before:
+@property(...)
+myProp;
+// After:
+@property(...)
+myProp = 0;
+2026-05-10T01:42:41.986Z - warn: Please specifiy a default value for "GameController.boardView" at its declaration:
+ 
+// Before:
+@property(...)
+myProp;
+// After:
+@property(...)
+myProp = 0;
+2026-05-10T01:42:41.987Z - warn: Please specifiy a default value for "GameController.uiController" at its declaration:
+ 
+// Before:
+@property(...)
+myProp;
+// After:
+@property(...)
+myProp = 0;
+2026-05-10T01:43:57.702Z - normal: Start building with options : {
+  "excludeScenes": [],
+  "orientation": {
+    "landscapeLeft": true,
+    "landscapeRight": true,
+    "portrait": false,
+    "upsideDown": false
+  },
+  "packageName": "org.cocos2d.helloworld",
+  "startScene": "7fcea17e-1f4a-4303-a214-8e605b8b20db",
+  "title": "blastGame",
+  "webOrientation": "auto",
+  "inlineSpriteFrames": true,
+  "inlineSpriteFrames_native": true,
+  "mainCompressionType": "default",
+  "mainIsRemote": false,
+  "optimizeHotUpdate": false,
+  "md5Cache": true,
+  "encryptJs": true,
+  "xxteaKey": "e517ca7c-ed04-49",
+  "zipCompressJs": true,
+  "fb-instant-games": {},
+  "android": {
+    "packageName": "org.cocos2d.demo",
+    "REMOTE_SERVER_ROOT": ""
+  },
+  "ios": {
+    "packageName": "org.cocos2d.demo",
+    "REMOTE_SERVER_ROOT": "",
+    "ios_enable_jit": true
+  },
+  "mac": {
+    "packageName": "org.cocos2d.demo",
+    "REMOTE_SERVER_ROOT": "",
+    "width": 1280,
+    "height": 720
+  },
+  "win32": {
+    "REMOTE_SERVER_ROOT": "",
+    "width": 1280,
+    "height": 720
+  },
+  "android-instant": {
+    "packageName": "org.cocos2d.demo",
+    "REMOTE_SERVER_ROOT": "",
+    "pathPattern": "",
+    "scheme": "https",
+    "host": "",
+    "skipRecord": false,
+    "recordPath": ""
+  },
+  "harmonyos-next": {
+    "packageName": "org.cocos2d.demo",
+    "REMOTE_SERVER_ROOT": "",
+    "jsEngine": "JSVM"
+  },
+  "appBundle": false,
+  "agreements": {},
+  "platform": "web-mobile",
+  "actualPlatform": "web-mobile",
+  "template": "link",
+  "buildPath": "/Users/krierr/Desktop/blast/build",
+  "debug": false,
+  "sourceMaps": false,
+  "embedWebDebugger": false,
+  "previewWidth": "1280",
+  "previewHeight": "720",
+  "useDebugKeystore": true,
+  "apiLevel": "",
+  "appABIs": [],
+  "vsVersion": "auto",
+  "buildScriptsOnly": false,
+  "dest": "/Users/krierr/Desktop/blast/build/web-mobile",
+  "separateEngineMode": false,
+  "scenes": [
+    "7fcea17e-1f4a-4303-a214-8e605b8b20db"
+  ],
+  "excludedModules": [
+    "3D Physics/cannon.js",
+    "3D Physics/Builtin",
+    "3D Particle",
+    "SafeArea"
+  ],
+  "project": "/Users/krierr/Desktop/blast",
+  "projectName": "blastGame",
+  "debugBuildWorker": false
+}
+2026-05-10T01:43:57.703Z - normal: Building /Users/krierr/Desktop/blast
+2026-05-10T01:43:57.704Z - normal: Destination /Users/krierr/Desktop/blast/build/web-mobile
+2026-05-10T01:43:57.816Z - normal: Start spawn build-worker
+2026-05-10T01:44:00.537Z - normal: Finish spawn build-worker
+2026-05-10T01:44:00.537Z - normal: Delete /Users/krierr/Desktop/blast/build/web-mobile/**/*
+2026-05-10T01:44:02.052Z - normal: Compiling /Users/krierr/Desktop/blast
+2026-05-10T01:44:03.067Z - normal: Start init build-worker
+2026-05-10T01:44:04.880Z - normal: Finish init build-worker
+2026-05-10T01:44:04.880Z - normal: Start build-assets in worker
+2026-05-10T01:44:04.881Z - normal: 
+--- build-asset: {"root":"db://internal/resources","name":"internal","dest":"/Users/krierr/Desktop/blast/build/web-mobile/assets/internal","scriptDest":"/Users/krierr/Desktop/blast/build/web-mobile/assets/internal","priority":11,"scenes":[],"compressionType":"merge_all_json"}
+
+2026-05-10T01:44:04.996Z - normal: 
+--- build-asset: {"root":null,"priority":7,"dest":"/Users/krierr/Desktop/blast/build/web-mobile/assets/main","scriptDest":"/Users/krierr/Desktop/blast/build/web-mobile/assets/main","name":"main","scenes":["7fcea17e-1f4a-4303-a214-8e605b8b20db"],"compressionType":"default","optimizeHotUpdate":false,"inlineSpriteFrames":true,"isRemote":false}
+
+2026-05-10T01:44:05.176Z - normal: Finish build-assets in worker
+2026-05-10T01:44:05.182Z - normal: Start building plugin scripts
+2026-05-10T01:44:05.190Z - normal: Generating main.js from /Applications/Cocos/Creator/2.4.15/CocosCreator.app/Contents/Resources/static/build-templates/shares/main.js
+2026-05-10T01:44:05.196Z - normal: Generating html from /Applications/Cocos/Creator/2.4.15/CocosCreator.app/Contents/Resources/static/build-templates/web-mobile/template/index.html
+2026-05-10T01:44:05.269Z - normal: Built to "/Users/krierr/Desktop/blast/build/web-mobile" successfully

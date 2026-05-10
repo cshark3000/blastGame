@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "bg_bonus_purpure",
+    "texture": "c8aa9db7-a98d-4825-a0d9-d3e3ad545c08",
+    "atlas": "",
+    "rect": [
+      7,
+      3,
+      326,
+      340
+    ],
+    "offset": [
+      0,
+      0.5
+    ],
+    "originalSize": [
+      340,
+      347
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

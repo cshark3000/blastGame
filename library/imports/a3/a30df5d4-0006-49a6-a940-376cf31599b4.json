@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "slot_booster",
+    "texture": "2b05255b-9a2e-432f-825e-858ca1b6b48d",
+    "atlas": "",
+    "rect": [
+      1,
+      1,
+      115,
+      110
+    ],
+    "offset": [
+      -2.5,
+      0.5
+    ],
+    "originalSize": [
+      122,
+      113
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

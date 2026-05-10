@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "bg_frame_moves",
+    "texture": "1f52b45c-de2f-42c1-a8bd-2bda7e434b81",
+    "atlas": "",
+    "rect": [
+      0,
+      0,
+      872,
+      321
+    ],
+    "offset": [
+      0,
+      0
+    ],
+    "originalSize": [
+      872,
+      321
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

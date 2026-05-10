@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "block_rockets_horisontal",
+    "texture": "f41e79a4-7cd5-448b-be47-d869f344acd1",
+    "atlas": "",
+    "rect": [
+      0,
+      12,
+      100,
+      89
+    ],
+    "offset": [
+      0,
+      -0.5
+    ],
+    "originalSize": [
+      100,
+      112
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

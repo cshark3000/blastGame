@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "slot_frame_moves",
+    "texture": "b058f28d-e83d-412f-919f-22f9496e7ba6",
+    "atlas": "",
+    "rect": [
+      0,
+      0,
+      523,
+      208
+    ],
+    "offset": [
+      0,
+      0.5
+    ],
+    "originalSize": [
+      523,
+      209
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

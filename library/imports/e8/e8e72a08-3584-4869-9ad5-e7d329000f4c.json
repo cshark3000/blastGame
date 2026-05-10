@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "slot_bonus_purpure",
+    "texture": "c46d86db-2fc0-459b-96fc-db3c2b39d76f",
+    "atlas": "",
+    "rect": [
+      1,
+      1,
+      224,
+      110
+    ],
+    "offset": [
+      -2,
+      0.5
+    ],
+    "originalSize": [
+      230,
+      113
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "block_bomb_max",
+    "texture": "b88d0269-44ba-4625-a3e9-70366b559ee8",
+    "atlas": "",
+    "rect": [
+      9,
+      7,
+      83,
+      96
+    ],
+    "offset": [
+      0.5,
+      1
+    ],
+    "originalSize": [
+      100,
+      112
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}
